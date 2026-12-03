@@ -4,7 +4,7 @@
 
 | If you are… | Start here | Try this |
 | --- | --- | --- |
-| A wallet owner | [Inspect the fee example](src/quote.mjs) | Separate estimated gross, service fee, network cost and net. |
+| A wallet owner | [Compare two fictional quotes](#compare-two-fictional-quotes) | Separate estimated gross, service fee, network cost and net. |
 | A developer | [Run the offline example](#setup-and-usage) | Follow the arithmetic without connecting a wallet. |
 | An agent builder | [Explore Roots Agent Gateway](https://github.com/jonathanbabec5-hash/potify-roots-agent-gateway) | See the separate read-only preview interface and its limits. |
 
@@ -28,7 +28,16 @@ Node.js 24 and npm. Run the install command before running the build checks. Run
 node examples/quote.mjs
 ```
 
-Inspect the fee example. 
+#### Compare two fictional quotes
+
+All amounts are in lamports. The offline example uses a fictional network cost and applies the integer fee illustration to each input.
+
+| Outcome | Gross | Service fee | Network cost | Result |
+| --- | ---: | ---: | ---: | --- |
+| Net recovery | 2,000,000 | 360,000 | 5,000 | 1,635,000 received |
+| Net cost | 100 | 18 | 100 | 18 more spent than recovered |
+
+In the second row the account would return 82 lamports after the service fee. Paying 100 in network costs leaves a signed net of −18. [Check the arithmetic](src/quote.mjs).
 
 ### Developer entry points
 
